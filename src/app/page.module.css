@@ -1,0 +1,487 @@
+/* src/app/page.module.css */
+
+/* ── Container ── */
+.homeContainer {
+  width: 100%;
+  position: relative;
+  background-color: #080C14;
+  padding-bottom: 0;
+}
+
+/* ── Section Wrapper ── */
+.sectionWrapper {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 4rem 4rem;
+}
+
+/* ═══════════════════════════════════
+   SECTION 2: IDENTITY TRIPTYCH
+   ═══════════════════════════════════ */
+.identityStrip {
+  width: 100%;
+  background-color: #0F1623;
+  border-top: 1px solid #1A2235;
+  border-bottom: 1px solid #1A2235;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0;
+}
+
+.identityCol {
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.colVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Vertical separator between columns */
+.identityCol:not(:last-child) {
+  border-right: 1px solid #1A2235;
+}
+
+/* Accent bar — decorative top stripe per column */
+.accentBar {
+  height: 3px;
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+.accentBarAmber {
+  background: #C9A84C;
+}
+
+.accentBarBlue {
+  background: #3B82F6;
+}
+
+.accentBarSplit {
+  background: linear-gradient(90deg, #C9A84C 50%, #3B82F6 50%);
+}
+
+/* Column header — dot + title row */
+.colHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Dots */
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dotAmber {
+  background-color: #C9A84C;
+  box-shadow: 0 0 8px #C9A84C;
+}
+
+.dotBlue {
+  background-color: #3B82F6;
+  box-shadow: 0 0 8px #3B82F6;
+}
+
+.dotSplit {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #C9A84C 50%, #3B82F6 50%);
+  box-shadow: 0 0 8px rgba(201, 168, 76, 0.5);
+}
+
+/* Typography */
+.colTitle {
+  font-family: var(--font-playfair), serif;
+  font-weight: 700;
+  font-size: 24px;
+  color: #F0EDE6;
+}
+
+.colBody {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #6B7280;
+}
+
+/* ═══════════════════════════════════
+   SECTION 3: FEATURED PROJECTS
+   ═══════════════════════════════════ */
+.featuredGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  margin-top: 1.5rem;
+}
+
+/* Scroll-entrance wrapper per card */
+.projectCardWrapper {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.cardVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.projectCardContent {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+}
+
+.cardTop {
+  display: flex;
+  flex-direction: column;
+}
+
+.projectTag {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.projectTitle {
+  font-family: var(--font-playfair), serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: #F0EDE6;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+
+.projectOneLiner {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #6B7280;
+  margin-bottom: 1.5rem;
+}
+
+.pillsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 2rem;
+}
+
+.cardBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.projectCTA {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.projectCTA:hover {
+  opacity: 0.8;
+  transform: translateX(4px);
+}
+
+/* View-all link */
+.viewAllWrapper {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2.5rem;
+}
+
+.viewAllLink {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #C9A84C;
+  text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+.viewAllLink:hover {
+  opacity: 0.8;
+  transform: translateX(4px);
+}
+
+/* ═══════════════════════════════════
+   SECTION 5: CURRENTLY BUILDING
+   ═══════════════════════════════════ */
+.buildSection {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 4rem 4rem;
+}
+
+.buildGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.buildCard {
+  background: #0F1623;
+  border: 1px solid #1A2235;
+  border-radius: 8px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.buildCard:hover {
+  transform: translateY(-4px);
+}
+
+/* Large card spans two rows */
+.buildLarge {
+  grid-row: 1 / 3;
+}
+
+/* Accent bar at top of each card */
+.buildAccentBar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+}
+
+.buildAccentAmber {
+  background: #C9A84C;
+}
+
+.buildAccentBlue {
+  background: #3B82F6;
+}
+
+/* Hover glow effects per accent */
+.buildCard:hover .buildAccentAmber ~ .buildTag {
+  text-shadow: 0 0 6px rgba(201, 168, 76, 0.3);
+}
+
+.buildCard:hover .buildAccentBlue ~ .buildTag {
+  text-shadow: 0 0 6px rgba(59, 130, 246, 0.3);
+}
+
+/* Card typography */
+.buildTag {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 1rem;
+  display: block;
+  margin-top: 0.5rem;
+}
+
+.buildTagAmber {
+  color: #C9A84C;
+}
+
+.buildTagBlue {
+  color: #3B82F6;
+}
+
+.buildTitle {
+  font-family: var(--font-playfair), serif;
+  font-weight: 700;
+  font-size: 22px;
+  color: #F0EDE6;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+
+.buildBody {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  color: #6B7280;
+  line-height: 1.6;
+}
+
+/* Scroll entrance states */
+.buildCardHidden {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.buildCardVisible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* Hover border glow — amber cards */
+.buildCard.buildCardVisible:hover {
+  border-color: rgba(201, 168, 76, 0.4);
+  box-shadow: 0 8px 30px rgba(201, 168, 76, 0.08);
+}
+
+/* ═══════════════════════════════════
+   SECTION 6: SIGNATURE SIGN-OFF
+   ═══════════════════════════════════ */
+.signatureBlock {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 6rem 4rem;
+  position: relative;
+  text-align: center;
+}
+
+/* Subtle amber radial glow background */
+.signatureBlock::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(ellipse at center, rgba(201, 168, 76, 0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Diamond divider row */
+.diamondRow {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.diamondLine {
+  flex: 1;
+  height: 1px;
+  background: #1A2235;
+}
+
+.diamondIcon {
+  width: 12px;
+  height: 12px;
+  background: #C9A84C;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+/* Tagline quote */
+.signatureQuote {
+  font-family: var(--font-playfair), serif;
+  font-size: 20px;
+  font-style: italic;
+  color: #F0EDE6;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+}
+
+/* Author credit */
+.signatureAuthor {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  color: #6B7280;
+  text-align: right;
+}
+
+/* Status signal */
+.signatureStatus {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  color: #C9A84C;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-top: 2rem;
+}
+
+/* ═══════════════════════════════════
+   RESPONSIVE OVERRIDES
+   ═══════════════════════════════════ */
+@media (max-width: 1024px) {
+  .identityStrip {
+    grid-template-columns: 1fr;
+    padding: 0;
+  }
+
+  .identityCol {
+    padding: 3rem 2rem;
+    border-right: none !important;
+    border-bottom: 1px solid #1A2235;
+  }
+
+  .identityCol:last-child {
+    border-bottom: none;
+  }
+
+  .sectionWrapper {
+    padding: 4rem 2rem;
+  }
+
+  /* Horizontal scroll for featured projects */
+  .featuredGrid {
+    display: flex;
+    overflow-x: auto;
+    gap: 1.5rem;
+    padding-bottom: 1.5rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .featuredGrid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .featuredGrid > div {
+    flex: 0 0 85%;
+    scroll-snap-align: start;
+  }
+
+  /* Build grid — single column */
+  .buildGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .buildLarge {
+    grid-row: auto;
+  }
+
+  .buildSection {
+    padding: 4rem 2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .featuredGrid > div {
+    flex: 0 0 95%;
+  }
+
+  .signatureBlock {
+    padding: 4rem 2rem;
+  }
+
+  .buildCard {
+    padding: 1.5rem;
+  }
+}

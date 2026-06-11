@@ -1,0 +1,1162 @@
+/* src/app/mun/page.module.css */
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #0A0F1E; /* Dark Navy */
+  color: #F0EDE6; /* Off-white */
+  padding-top: 70px;
+  padding-bottom: 8rem;
+  overflow-x: hidden;
+}
+
+/* Scroll Animation classes */
+.section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.heroSection {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 6.5rem 0 4rem 0;
+  background-color: #080C1A;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+}
+
+/* UN Emblem vector logo rotated */
+.unEmblemContainer {
+  position: absolute;
+  top: 3.5rem;
+  left: 3.5rem;
+  width: 80px;
+  height: 80px;
+  color: rgba(201, 168, 76, 0.4);
+  animation: rotateEmblem 60s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rotateEmblem {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Concentric seating arrangement SVG */
+.seatingDiagram {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  max-width: 100%;
+  height: 380px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.seatDot {
+  fill: #C9A84C;
+  opacity: 0.15;
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: pulseSeat 2.5s ease-in-out infinite;
+}
+
+@keyframes pulseSeat {
+  0%, 100% { opacity: 0.15; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(1.3); }
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 800px;
+}
+
+.heroEyebrow {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #C9A84C;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  margin-bottom: 1rem;
+}
+
+.heroTitle {
+  font-family: var(--font-playfair), "Playfair Display", serif;
+  font-size: 72px;
+  font-weight: 700;
+  color: #C9A84C;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.heroSubtitle {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 16px;
+  color: #8E9CAE;
+  margin-top: 1.25rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.heroGoldLine {
+  width: 120px;
+  height: 2px;
+  background-color: #C9A84C;
+  margin-top: 2.5rem;
+  animation: slideInLine 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+@keyframes slideInLine {
+  to { transform: scaleX(1); }
+}
+
+/* SECTION 2 — LIVE STATS BAR */
+.statsSection {
+  background-color: #060914;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+  padding: 3.5rem 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.statsContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  padding: 0 1rem;
+}
+
+.statItem:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 15%;
+  height: 70%;
+  width: 1px;
+  background-color: rgba(201, 168, 76, 0.2);
+}
+
+.statNum {
+  font-family: var(--font-playfair), "Playfair Display", serif;
+  font-size: 54px;
+  font-weight: 700;
+  color: #C9A84C;
+  line-height: 1;
+}
+
+.statLabelRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  color: #8E9CAE;
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.statIcon {
+  font-size: 14px;
+  color: #C9A84C;
+}
+
+/* SECTION 3 — THE WORLD MAP NETWORK */
+/* SECTION 3 — THE COMMITTEE WEB */
+.mapSection {
+  max-width: 1200px;
+  margin: 5rem auto;
+  padding: 0 2rem;
+}
+
+.webHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+}
+
+.webOverline {
+  width: 40px;
+  height: 2px;
+  background-color: #C9A84C;
+  margin-bottom: 0.75rem;
+}
+
+.webTitle {
+  font-family: var(--font-playfair), serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: #C9A84C;
+  margin: 0;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.webSubtitle {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 14px;
+  color: #8E9CAE;
+  margin-top: 0.5rem;
+}
+
+/* SECTION 4 — ORGANIZING COMMITTEE ROLES (TIER 1) */
+.ocSection {
+  max-width: 1200px;
+  margin: 6rem auto;
+  padding: 0 2rem;
+  position: relative;
+}
+
+.ocSectionTitle {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #8E9CAE;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 2.5rem;
+  border-left: 2px solid #C9A84C;
+  padding-left: 10px;
+}
+
+.timelineRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  position: relative;
+  padding: 2rem 0;
+}
+
+/* Dashed horizontal connector line behind cards */
+.timelineRow::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-top: 2px dashed rgba(201, 168, 76, 0.25);
+  z-index: 1;
+}
+
+.ocCard {
+  background-color: #111827;
+  border: 1px solid rgba(201, 168, 76, 0.15);
+  border-left: 3px solid rgba(201, 168, 76, 0.4);
+  border-radius: 6px;
+  padding: 1.5rem 1.75rem;
+  flex: 1;
+  position: relative;
+  z-index: 2;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.ocCard:hover {
+  border-color: #C9A84C;
+  border-left-color: #C9A84C;
+  transform: translateY(-4px);
+  background-color: rgba(201, 168, 76, 0.04);
+}
+
+.flagBadge {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  font-size: 20px;
+}
+
+.ocRoleTitle {
+  font-family: var(--font-playfair), serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #F0EDE6;
+  margin-bottom: 0.5rem;
+  max-width: 80%;
+}
+
+.ocMeta {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 13px;
+  color: #8E9CAE;
+}
+
+/* SECTION 5 — CHAIRING RECORD (TIER 2) — "THE DAIS" */
+.daisSection {
+  max-width: 1200px;
+  margin: 6rem auto;
+  padding: 0 2rem;
+}
+
+.daisHeaderRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3rem;
+  border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+  padding-bottom: 1rem;
+  position: relative;
+}
+
+.daisTitle {
+  font-family: var(--font-playfair), serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #C9A84C;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Red Chair Stamp badge */
+.chairStamp {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  font-weight: 900;
+  color: #EF4444;
+  border: 2px solid #EF4444;
+  padding: 4px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  transform: rotate(-12deg);
+  letter-spacing: 0.1em;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.1);
+  user-select: none;
+}
+
+.chairGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+}
+
+/* Folder Document-like Card styling */
+.dossierCard {
+  background-color: #161C30;
+  border: 1px solid rgba(201, 168, 76, 0.12);
+  border-radius: 6px;
+  padding: 2rem;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* folder tab outline */
+.dossierCard::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  width: 80px;
+  height: 10px;
+  background-color: #1E2640;
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+  border: 1px solid rgba(201, 168, 76, 0.12);
+  border-bottom: none;
+  transition: background-color 0.3s ease;
+}
+
+.dossierCard:hover {
+  border-color: #C9A84C;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(201, 168, 76, 0.08);
+}
+
+.dossierCard:hover::before {
+  background-color: #C9A84C;
+  border-color: #C9A84C;
+}
+
+.dossierHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.dossierTitle {
+  font-family: var(--font-playfair), serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #F0EDE6;
+}
+
+.dossierYear {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  color: #C9A84C;
+}
+
+.dossierMeta {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 13px;
+  color: #8E9CAE;
+  margin-bottom: 1.5rem;
+}
+
+.committeeBadge {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.agendaLabel {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 9px;
+  font-weight: 700;
+  color: #C9A84C;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+  display: block;
+}
+
+.agendaText {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #AEBAC7;
+}
+
+/* SECTION 6 — AWARDS WALL (TIER 3) */
+.awardsSection {
+  max-width: 1200px;
+  margin: 6rem auto;
+  padding: 0 2rem;
+}
+
+/* Honours Board Header with UN emblem centered between lines */
+.awardsHeader {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+}
+
+.awardsLine {
+  flex: 1;
+  height: 1px;
+  background-color: rgba(201, 168, 76, 0.2);
+}
+
+.awardsTitle {
+  font-family: var(--font-playfair), serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #C9A84C;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.emblemSmall {
+  width: 32px;
+  height: 32px;
+  color: #C9A84C;
+}
+
+.awardsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+/* Plaque card */
+.plaqueCard {
+  background-color: #0D1424;
+  border: 1px solid rgba(201, 168, 76, 0.25);
+  border-radius: 4px;
+  padding: 2.25rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.plaqueCard:hover {
+  transform: scale(1.02);
+  border-color: #C9A84C;
+  box-shadow: 0 10px 25px rgba(201, 168, 76, 0.08);
+}
+
+.wreathIcon {
+  width: 50px;
+  height: 50px;
+  color: #C9A84C;
+  margin-bottom: 1rem;
+  opacity: 0.8;
+}
+
+.plaqueTitle {
+  font-family: var(--font-playfair), serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+
+/* Gold plaques */
+.plaqueGold .plaqueTitle {
+  color: #C9A84C;
+}
+
+.plaqueGold .wreathIcon {
+  color: #C9A84C;
+}
+
+/* Silver plaques */
+.plaqueSilver .plaqueTitle {
+  color: #AEBAC7;
+}
+
+.plaqueSilver .wreathIcon {
+  color: #8E9CAE;
+}
+
+.plaqueMeta {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  color: #8E9CAE;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: auto;
+}
+
+/* SECTION 7 — INTERACTIVE DOSSIER */
+.dossierSection {
+  max-width: 1200px;
+  margin: 6rem auto;
+  padding: 0 2rem;
+}
+
+/* folder tabs style */
+.tabContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border-bottom: 2px solid rgba(201, 168, 76, 0.2);
+  margin-bottom: 2.5rem;
+}
+
+.folderTab {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  background-color: #111728;
+  color: #8E9CAE;
+  border: 1px solid rgba(201, 168, 76, 0.15);
+  border-bottom: none;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  z-index: 1;
+}
+
+.folderTabActive {
+  background-color: #1E2741;
+  color: #C9A84C;
+  transform: translateY(-3px);
+  z-index: 2;
+  border-top: 2px solid #C9A84C;
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.dossierGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.gridAnimating {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.dossierRecordCard {
+  background-color: #111728;
+  border: 1px solid rgba(201, 168, 76, 0.12);
+  border-radius: 6px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+}
+
+.dossierRecordCard:hover {
+  border-color: #C9A84C;
+  background-color: #141C30;
+}
+
+.recordCardTop {
+  display: flex;
+  flex-direction: column;
+}
+
+.recordHeaderRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.roleBadge {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+  text-transform: uppercase;
+}
+
+.badgeEB {
+  background-color: rgba(59, 130, 246, 0.15);
+  color: #60A5FA;
+  border: 1.5px solid #2563EB;
+}
+
+.badgeDEL {
+  background-color: rgba(16, 185, 129, 0.15);
+  color: #34D399;
+  border: 1.5px solid #059669;
+}
+
+.badgeOC {
+  background-color: rgba(245, 158, 11, 0.15);
+  color: #FBBF24;
+  border: 1.5px solid #D97706;
+}
+
+.recordTitle {
+  font-family: var(--font-playfair), serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #F0EDE6;
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+.recordDesc {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 13.5px;
+  color: #AEBAC7;
+  line-height: 1.45;
+}
+
+.ratingStars {
+  color: #C9A84C;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-top: 0.5rem;
+}
+
+.recordCardBottom {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.recordMeta {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 10px;
+  color: #8E9CAE;
+}
+
+.recordCommittee {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 9px;
+  color: #C9A84C;
+  text-transform: uppercase;
+}
+
+/* SECTION 8 — TRAINING & OUTREACH TIMELINE */
+.outreachSection {
+  max-width: 1200px;
+  margin: 6rem auto;
+  padding: 0 2rem;
+}
+
+.outreachContainer {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4rem;
+  background-color: #080C1A;
+  border: 1px solid rgba(201, 168, 76, 0.15);
+  border-radius: 8px;
+  padding: 3.5rem;
+}
+
+.outreachBriefing {
+  display: flex;
+  flex-direction: column;
+}
+
+.briefingTag {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 10px;
+  color: #C9A84C;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.briefingTitle {
+  font-family: var(--font-playfair), serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #F0EDE6;
+  margin-bottom: 0.5rem;
+}
+
+.briefingDate {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  color: #8E9CAE;
+  margin-bottom: 1.5rem;
+}
+
+.briefingBody {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #AEBAC7;
+}
+
+/* Vertical timeline briefing lines */
+.missionLog {
+  position: relative;
+  padding-left: 2.5rem;
+  border-left: 1.5px solid rgba(201, 168, 76, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.missionNode {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+/* Gold diamond timeline node instead of dot */
+.diamondNode {
+  position: absolute;
+  left: -2.85rem;
+  top: 8px;
+  font-size: 10px;
+  color: #C9A84C;
+  background-color: #0A0F1E;
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  border: 1.5px solid #C9A84C;
+  box-shadow: 0 0 6px #C9A84C;
+}
+
+.crestPlaceholder {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid #C9A84C;
+  background-color: #12192C;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #C9A84C;
+  flex-shrink: 0;
+}
+
+.schoolDetails {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.schoolName {
+  font-family: var(--font-playfair), serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #F0EDE6;
+}
+
+.schoolLoc {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  color: #8E9CAE;
+  margin-top: 0.15rem;
+}
+
+.completeBadge {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 8px;
+  font-weight: 900;
+  color: #10B981;
+  border: 1px solid #10B981;
+  padding: 1px 4px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  width: fit-content;
+  margin-top: 0.5rem;
+}
+
+.philosophySection {
+  width: 100%;
+  background-color: #E2E1DD; /* Soft Light Gray/Tan paper background */
+  color: #1C2333; /* Dark Navy text */
+  padding: 6.5rem 2rem;
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid rgba(201, 168, 76, 0.2);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+  margin: 6rem 0;
+}
+
+.resolutionDoc {
+  max-width: 850px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.resolutionHeader {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #475569;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.resolutionDivider {
+  width: 100%;
+  border: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+  border-bottom: 1.5px solid rgba(0, 0, 0, 0.15);
+  height: 4px;
+  margin-bottom: 2.5rem;
+}
+
+.resolutionQuote {
+  font-family: var(--font-playfair), serif;
+  font-size: 38px;
+  font-weight: 700;
+  font-style: italic;
+  color: #C9A84C; /* Gold quote color stays */
+  line-height: 1.35;
+  margin-bottom: 2.5rem;
+  max-width: 780px;
+}
+
+.resolutionFooter {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #475569;
+  max-width: 580px;
+}
+
+/* SECTION 10 — LA GRANDE MUN CURRENT PROJECT */
+.laGrandeSection {
+  max-width: 1200px;
+  margin: 6rem auto;
+  padding: 0 2rem;
+}
+
+.laGrandeCard {
+  background-color: #080C1A;
+  border: 1px solid rgba(201, 168, 76, 0.15);
+  border-radius: 8px;
+  padding: 4rem;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.laGrandeCard:hover {
+  border-color: #C9A84C;
+  box-shadow: 0 12px 30px rgba(201, 168, 76, 0.05);
+}
+
+.projectBadgeRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.activeBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 9px;
+  font-weight: 900;
+  color: #EF4444;
+  border: 1px solid #EF4444;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.pulseRed {
+  width: 6px;
+  height: 6px;
+  background-color: #EF4444;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #EF4444;
+  animation: pulse-red-dot 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse-red-dot {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.laGrandeTag {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 9px;
+  font-weight: 700;
+  color: #C9A84C;
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.projectTitle {
+  font-family: var(--font-playfair), serif;
+  font-size: 42px;
+  font-weight: 700;
+  color: #F0EDE6;
+  margin-bottom: 1.5rem;
+  line-height: 1.15;
+}
+
+.projectBody {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #AEBAC7;
+  margin-bottom: 2.5rem;
+}
+
+.projectCTA {
+  display: inline-block;
+  border: 1.5px solid #C9A84C;
+  color: #C9A84C;
+  background-color: transparent;
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 28px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  letter-spacing: 0.02em;
+}
+
+.projectCTA:hover {
+  background-color: #C9A84C;
+  color: #0A0F1E;
+  box-shadow: 0 4px 14px rgba(201, 168, 76, 0.25);
+}
+
+/* Rotating SVG Globe */
+.globeContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.globeSvg {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  color: #C9A84C;
+  opacity: 0.45;
+  animation: rotateGlobe 40s linear infinite;
+}
+
+@keyframes rotateGlobe {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1024px) {
+  .heroTitle {
+    font-size: 54px;
+  }
+
+  .unEmblemContainer {
+    top: 2rem;
+    left: 2rem;
+    width: 60px;
+    height: 60px;
+  }
+
+  .statsContainer {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem 0;
+  }
+
+  .statItem:nth-child(2)::after {
+    display: none;
+  }
+
+  .timelineRow {
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .timelineRow::before {
+    display: none; /* remove timeline connector line */
+  }
+
+  .ocCard {
+    border-left-width: 4px;
+  }
+
+  .chairGrid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .awardsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dossierGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .outreachContainer {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+    padding: 2.5rem;
+  }
+
+  .laGrandeCard {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+    padding: 2.5rem;
+  }
+
+  .globeContainer {
+    order: -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .heroTitle {
+    font-size: 40px;
+  }
+
+  .statsContainer {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .statItem::after {
+    display: none !important;
+  }
+
+  .awardsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .dossierGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .resolutionQuote {
+    font-size: 26px;
+  }
+
+  .projectTitle {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroSection {
+    padding: 5rem 1rem;
+  }
+
+  .heroTitle {
+    font-size: 32px;
+  }
+
+  .ocCard {
+    padding: 1.25rem;
+  }
+
+  .dossierCard {
+    padding: 1.5rem;
+  }
+
+  .plaqueCard {
+    padding: 2rem 1.5rem;
+  }
+
+  .outreachContainer {
+    padding: 1.5rem;
+  }
+
+  .laGrandeCard {
+    padding: 1.5rem;
+  }
+}

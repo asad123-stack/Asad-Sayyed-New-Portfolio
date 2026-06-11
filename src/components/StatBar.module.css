@@ -1,0 +1,83 @@
+/* src/components/StatBar.module.css */
+
+.barContainer {
+  width: 100%;
+  background-color: #0F1623;
+  border-top: 1px solid #1A2235;
+  border-bottom: 1px solid #1A2235;
+  padding: 4rem 2rem;
+  position: relative;
+  z-index: 4;
+}
+
+.grid {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2rem;
+  text-align: center;
+}
+
+.statBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.number {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.numberAmber {
+  color: #C9A84C;
+  text-shadow: 0 0 20px rgba(201, 168, 76, 0.3);
+}
+
+.numberBlue {
+  color: #3B82F6;
+  text-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+}
+
+.label {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: #F0EDE6;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 0.25rem;
+}
+
+.sub {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 10px;
+  font-weight: 400;
+  color: #6B7280;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 0.15rem;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem 1rem;
+  }
+
+  .number {
+    font-size: 38px;
+  }
+}

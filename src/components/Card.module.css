@@ -1,0 +1,23 @@
+/* src/components/Card.module.css */
+
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--text-dim);
+  border-radius: 8px;
+  padding: 28px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.cardBlue:hover {
+  border-color: var(--blue);
+  box-shadow: var(--blue-glow);
+  transform: translateY(-2px);
+}
+
+.cardAmber:hover {
+  border-color: var(--amber);
+  box-shadow: var(--amber-glow);
+  transform: translateY(-2px);
+}

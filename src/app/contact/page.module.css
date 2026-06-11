@@ -1,0 +1,541 @@
+/* src/app/contact/page.module.css */
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #080C14; /* Dark satellite background */
+  color: #F0EDE6;
+  padding-top: 70px;
+  padding-bottom: 8rem;
+  overflow-x: hidden;
+}
+
+/* Scroll Animation classes */
+.section {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.timelineRow:hover {
+  /* Prevent compiler warnings, placeholder for structure */
+}
+
+.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.contentWrapper {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+}
+
+/* SECTION 1 — HERO: SIGNAL HEADER */
+.heroSection {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 4rem;
+  width: 100%;
+}
+
+.heroLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.eyebrow {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #C9A84C; /* Amber accent */
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-family: var(--font-playfair), serif;
+  font-size: 72px;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.1;
+  margin: 0 0 1.5rem 0;
+  letter-spacing: -0.01em;
+}
+
+.dotAmber {
+  color: #C9A84C;
+}
+
+.subtitle {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #AEBAC7;
+  margin: 0;
+}
+
+/* Right Column: Signal Status Board */
+.statusBoard {
+  background-color: #0D1117;
+  border: 1px solid #1F2937;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 360px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.boardHeader {
+  background-color: #161B22;
+  border-bottom: 1px solid #21262D;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.greenPulse {
+  width: 8px;
+  height: 8px;
+  background-color: #10B981;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #10B981;
+  animation: pulse-green-dot 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse-green-dot {
+  0%, 100% { opacity: 0.45; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.boardTitle {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #8E9CAE;
+  letter-spacing: 0.05em;
+}
+
+.boardBody {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.boardRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.boardLabel {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  color: #F0EDE6;
+  letter-spacing: 0.05em;
+}
+
+.acceptBadge {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  background-color: #0D2E1A;
+  color: #4ADE80;
+  border: 1px solid #166534;
+  border-radius: 4px;
+  padding: 2px 8px;
+  letter-spacing: 0.02em;
+}
+
+.boardFooter {
+  border-top: 1px solid #21262D;
+  background-color: #161B22;
+  padding: 10px 16px;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  color: #8E9CAE;
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+
+/* SECTION 2 — THE TRANSMISSION GRID */
+.transmissionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+  width: 100%;
+}
+
+.transmissionCard {
+  background-color: #0F1623;
+  border: 1px solid #1A2235;
+  border-radius: 12px;
+  padding: 2rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.channelIcon {
+  width: 32px;
+  height: 32px;
+  transition: color 0.2s ease;
+}
+
+.openTag {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  color: #8E9CAE;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s ease;
+}
+
+.arrowIcon {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.cardTitle {
+  font-family: var(--font-playfair), serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #F0EDE6;
+  margin: 0 0 0.5rem 0;
+}
+
+.cardHandle {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 14px;
+  color: #8E9CAE;
+  word-break: break-all;
+}
+
+.cardDivider {
+  width: 100%;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.05);
+  margin: 1.5rem 0 1.25rem 0;
+}
+
+.cardDescriptor {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 13px;
+  font-style: italic;
+  color: #8E9CAE;
+  margin: 0;
+}
+
+/* Stagger animation delay */
+.transmissionCard {
+  animation-delay: calc(var(--i) * 150ms);
+}
+
+/* Hover behaviors */
+.transmissionCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.transmissionCard:hover .openTag {
+  color: inherit; /* Inherits the hover accent color */
+}
+
+.transmissionCard:hover .arrowIcon {
+  transform: translate(2px, -2px);
+}
+
+/* Hover variants per channel */
+.hoverAmber:hover {
+  border-color: #C9A84C;
+  color: #C9A84C;
+  background-color: rgba(201, 168, 76, 0.03);
+}
+.hoverAmber:hover .channelIcon { color: #C9A84C; }
+
+.hoverBlue:hover {
+  border-color: #3B82F6;
+  color: #3B82F6;
+  background-color: rgba(59, 130, 246, 0.03);
+}
+.hoverBlue:hover .channelIcon { color: #3B82F6; }
+
+.hoverPurple:hover {
+  border-color: #6E40C9;
+  color: #6E40C9;
+  background-color: rgba(110, 64, 201, 0.03);
+}
+.hoverPurple:hover .channelIcon { color: #6E40C9; }
+
+.hoverPink:hover {
+  border-color: #E1306C;
+  color: #E1306C;
+  background-color: rgba(225, 48, 108, 0.03);
+}
+.hoverPink:hover .channelIcon { color: #E1306C; }
+
+/* SECTION 3 — PREFERRED STACK CONTACT NOTE */
+.infoBanner {
+  background-color: #0D1A2E; /* Flat blue banner */
+  border-left: 3px solid #3B82F6;
+  padding: 1.25rem 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.infoIcon {
+  color: #3B82F6;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+}
+
+.infoText {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #F0EDE6;
+  margin: 0;
+}
+
+/* SECTION 4 — RESPONSE TIME VISUALIZER */
+.latencySection {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.latencyOverline {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #C9A84C;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.latencyBarsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.latencyRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.latencyHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.latencyLabel {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 12px;
+  color: #F0EDE6;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.fastestBadge {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 8px;
+  font-weight: 900;
+  color: #10B981;
+  border: 1px solid #10B981;
+  background-color: rgba(16, 185, 129, 0.08);
+  padding: 1px 6px;
+  border-radius: 3px;
+  text-transform: uppercase;
+}
+
+.latencyTime {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 12px;
+  color: #C9A84C;
+}
+
+.progressBackground {
+  width: 100%;
+  height: 12px;
+  background-color: #0E131F;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progressBar {
+  height: 100%;
+  width: 0%; /* Dynamic animation */
+  border-radius: 2px;
+  transition: width 800ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.barAmber { background-color: #C9A84C; }
+.barBlue { background-color: #3B82F6; }
+.barPurple { background-color: #6E40C9; }
+.barPink { background-color: #E1306C; }
+
+/* SECTION 5 — THE SIGNATURE */
+.signatureSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 4rem 0;
+  user-select: none;
+}
+
+.signatureContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dividerRow {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 1.5rem;
+}
+
+.sigLine {
+  flex: 1;
+  height: 1px;
+  background-color: rgba(201, 168, 76, 0.2);
+}
+
+.diamondSvg {
+  width: 8px;
+  height: 8px;
+  color: #C9A84C;
+}
+
+.sigQuote {
+  font-family: var(--font-playfair), serif;
+  font-size: 28px;
+  font-weight: 700;
+  font-style: italic;
+  color: #FFFFFF;
+  text-align: center;
+  margin: 3rem 0;
+  line-height: 1.4;
+  max-width: 80%;
+}
+
+.sigAuthorRow {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  max-width: 80%;
+  margin-top: -1.5rem;
+  margin-bottom: 2rem;
+}
+
+.sigAuthor {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 13px;
+  color: #C9A84C;
+  font-weight: 700;
+}
+
+.sigFooter {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  color: #8E9CAE;
+  margin-top: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* RESPONSIVE LAYOUT OVERRIDES */
+@media (max-width: 1024px) {
+  .heroSection {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .statusBoard {
+    max-width: 100%;
+  }
+
+  .contentWrapper {
+    padding: 4rem 2rem;
+    gap: 4.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 54px;
+  }
+
+  .sigQuote {
+    font-size: 22px;
+    max-width: 95%;
+  }
+
+  .sigAuthorRow {
+    max-width: 95%;
+  }
+}
+
+@media (max-width: 640px) {
+  .title {
+    font-size: 42px;
+  }
+
+  .transmissionGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  /* Disable hover transform translateY lifts on mobile screen touches */
+  .transmissionCard:hover {
+    transform: none;
+  }
+
+  /* Stagger animation delay stays, but touch flash background can be styled */
+  .transmissionCard:active {
+    background-color: rgba(255, 255, 255, 0.04);
+  }
+
+  .infoBanner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1.5rem;
+  }
+
+  .sigQuote {
+    font-size: 20px;
+  }
+}

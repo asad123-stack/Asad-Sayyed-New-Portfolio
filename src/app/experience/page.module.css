@@ -1,0 +1,863 @@
+/* src/app/experience/page.module.css */
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+  background-color: #080C14; /* Dark Background */
+  color: #F0EDE6; /* Off-white Text */
+  padding-top: 70px;
+  padding-bottom: 8rem;
+  overflow-x: hidden;
+}
+
+/* Scroll Animation classes */
+.section {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* SECTION 1 — HERO: SPLIT COMMAND HEADER */
+.heroSection {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 6.5rem 4rem 4rem 4rem;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 4rem;
+}
+
+.heroLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.eyebrow {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #C9A84C; /* Amber Accent */
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-family: var(--font-playfair), "Playfair Display", serif;
+  font-size: 64px;
+  font-weight: 700;
+  color: #C9A84C;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.heroGoldLine {
+  width: 60px;
+  height: 2px;
+  background-color: #C9A84C;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.bioText {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #AEBAC7;
+  margin: 0;
+  max-width: 580px;
+}
+
+.heroRight {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* macOS OS Style Console Window */
+.terminalBox {
+  width: 100%;
+  max-width: 420px;
+  background-color: #0D1117;
+  border: 1px solid #1F2937;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.terminalHeader {
+  background-color: #161B22;
+  border-bottom: 1px solid #21262D;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.terminalDots {
+  display: flex;
+  gap: 6px;
+}
+
+.dotClose, .dotMin, .dotMax {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dotClose { background-color: #FF5F56; }
+.dotMin { background-color: #FFBD2E; }
+.dotMax { background-color: #27C93F; }
+
+.terminalTitle {
+  flex: 1;
+  text-align: center;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  color: #8E9CAE;
+  padding-right: 38px; /* Offset the close dots to center the title text */
+}
+
+.terminalBody {
+  padding: 1.5rem;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #F0EDE6;
+  min-height: 180px;
+}
+
+.terminalLine {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.promptSign {
+  color: #C9A84C; /* prompt in amber */
+  margin-right: 6px;
+}
+
+.termKey {
+  color: #F0EDE6; /* key in white */
+}
+
+.termVal {
+  color: #3B82F6; /* value in electric blue */
+}
+
+.statusPulse {
+  animation: pulseOpacity 1.2s infinite ease-in-out;
+  font-weight: 700;
+}
+
+@keyframes pulseOpacity {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.cursor {
+  color: #C9A84C;
+  animation: cursorBlink 1s step-end infinite;
+  margin-left: 2px;
+}
+
+@keyframes cursorBlink {
+  from, to { color: transparent; }
+  50% { color: #C9A84C; }
+}
+
+/* SECTION 2 — CAREER STATS BAR */
+.statsSection {
+  background-color: #060910;
+  border-top: 1px solid rgba(201, 168, 76, 0.15);
+  border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+  padding: 3rem 4rem;
+  width: 100%;
+}
+
+.statsContainer {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.statItem:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 15%;
+  height: 70%;
+  width: 1px;
+  background-color: rgba(201, 168, 76, 0.15);
+}
+
+.statNum {
+  font-family: var(--font-playfair), "Playfair Display", serif;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.statItem:nth-child(odd) .statNum {
+  color: #C9A84C; /* Amber values */
+}
+
+.statItem:nth-child(even) .statNum {
+  color: #3B82F6; /* Blue values */
+}
+
+.statLabel {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  color: #8E9CAE;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 0.5rem;
+}
+
+/* Page body sections */
+.pageBody {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 7rem;
+}
+
+/* SECTION 4 — EDUCATION (PODIUM) */
+.eduSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.eduPodium {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+/* Featured VIT Pune block styled large at the top */
+.eduCardFeatured {
+  background-color: #111827;
+  border: 1px solid rgba(201, 168, 76, 0.25);
+  border-left: 3px solid #C9A84C; /* amber left border */
+  border-radius: 8px;
+  padding: 2.5rem;
+  box-shadow: 0 10px 30px rgba(201, 168, 76, 0.05);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.eduCardFeatured:hover {
+  transform: translateY(-2px);
+  border-color: #C9A84C;
+  box-shadow: 0 12px 36px rgba(201, 168, 76, 0.1);
+}
+
+.eduCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+}
+
+.eduInstFeatured {
+  font-family: var(--font-playfair), serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #F0EDE6;
+}
+
+.eduDegreeFeatured {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 15px;
+  color: #AEBAC7;
+  margin-top: 0.25rem;
+}
+
+.statusBadgeCurrent {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 9px;
+  font-weight: 900;
+  color: #10B981;
+  border: 1px solid #10B981;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  background-color: rgba(16, 185, 129, 0.08);
+}
+
+.eduCardBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 1.5rem;
+}
+
+.scoreRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.scoreLabel {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 11px;
+  color: #8E9CAE;
+  text-transform: uppercase;
+}
+
+.scoreValueFeatured {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 16px;
+  color: #C9A84C; /* Amber CGPA */
+  font-weight: 700;
+}
+
+.eduYearFeatured {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 13px;
+  color: #8E9CAE;
+}
+
+/* Secondary podium grid below */
+.eduGridSecondary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.eduCardSecondary {
+  background-color: #0E121A;
+  border: 1px solid rgba(59, 130, 246, 0.15);
+  border-left: 3px solid #3B82F6; /* blue left border */
+  border-radius: 6px;
+  padding: 2rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.eduCardSecondary:hover {
+  transform: translateY(-2px);
+  border-color: #3B82F6;
+  box-shadow: 0 10px 28px rgba(59, 130, 246, 0.08);
+}
+
+.eduInstSecondary {
+  font-family: var(--font-playfair), serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #F0EDE6;
+}
+
+.eduDegreeSecondary {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 13.5px;
+  color: #AEBAC7;
+  margin-top: 0.25rem;
+}
+
+.statusBadgeCompleted {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 9px;
+  font-weight: 900;
+  color: #8E9CAE;
+  border: 1px solid #3D444D;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  background-color: rgba(142, 156, 174, 0.08);
+}
+
+.scoreValueSecondary {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 14px;
+  color: #3B82F6; /* Blue score */
+  font-weight: 700;
+}
+
+.eduYearSecondary {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 12px;
+  color: #8E9CAE;
+}
+
+/* SECTION 5 — ACHIEVEMENTS FEED */
+.achieveSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.achieveFeed {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.achieveCard {
+  display: flex;
+  align-items: center;
+  background-color: #0E121A;
+  border: 1px solid #1F2937;
+  border-radius: 6px;
+  padding: 1.25rem 2rem;
+  gap: 2rem;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hover: card slides 4px right, border color transitions */
+.achieveCertHover:hover {
+  transform: translateX(4px);
+  border-color: #C9A84C;
+}
+
+.achieveHackHover:hover {
+  transform: translateX(4px);
+  border-color: #3B82F6;
+}
+
+.achieveIconBoxAmber, .achieveIconBoxBlue {
+  width: 38px;
+  height: 38px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.achieveIconBoxAmber {
+  background-color: rgba(201, 168, 76, 0.15);
+  color: #C9A84C;
+}
+
+.achieveIconBoxBlue {
+  background-color: rgba(59, 130, 246, 0.15);
+  color: #3B82F6;
+}
+
+.achieveIcon {
+  width: 20px;
+  height: 20px;
+}
+
+.achieveContent {
+  flex: 1;
+}
+
+.achieveTitle {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #F0EDE6;
+  margin: 0;
+}
+
+.achieveIssuer {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 13px;
+  color: #8E9CAE;
+  margin: 3px 0 0 0;
+}
+
+.achieveMetaRow {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.achieveYear {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 12px;
+  color: #8E9CAE;
+}
+
+.rankBadge {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 9px;
+  font-weight: 900;
+  color: #3B82F6;
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  background-color: rgba(59, 130, 246, 0.08);
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+/* SECTION 6 — SKILLS RADAR & MATRIX */
+.skillsSection {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+}
+
+.skillsRadarArea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.subSectionTitle {
+  font-family: var(--font-playfair), serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #C9A84C;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+
+/* Radar Chart CSS Graph elements */
+.radarWrapper {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.radarSvg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.radarGridHex {
+  fill: none;
+  stroke: rgba(201, 168, 76, 0.2);
+  stroke-width: 1;
+}
+
+.radarGridAxis {
+  stroke: rgba(201, 168, 76, 0.2);
+  stroke-width: 1;
+}
+
+.radarCurrentPolygon {
+  fill: rgba(201, 168, 76, 0.4); /* Filled amber 40% opacity */
+  stroke: #C9A84C;
+  stroke-width: 2;
+  transition: all 0.3s ease;
+}
+
+.radarTargetPolygon {
+  fill: none;
+  stroke: #3B82F6; /* Outlined blue dashed */
+  stroke-width: 2;
+  stroke-dasharray: 4,4;
+  transition: all 0.3s ease;
+}
+
+.radarCurrentVertex {
+  fill: #C9A84C;
+  stroke: #080C14;
+  stroke-width: 1.5;
+}
+
+.radarAxisLabel {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  fill: #8E9CAE;
+}
+
+.radarLegend {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+
+.radarLegendDotAmber, .radarLegendDotBlue {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.radarLegendDotAmber { background-color: #C9A84C; }
+.radarLegendDotBlue { background-color: #3B82F6; border: 1.5px dashed #3B82F6; }
+
+/* Tag cloud reorganized as a grid */
+.skillsGridArea {
+  width: 100%;
+}
+
+.skillsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.skillCategoryCard {
+  background-color: #0E121A;
+  border: 1px solid #1F2937;
+  border-radius: 6px;
+  padding: 1.75rem 2rem;
+}
+
+.categoryHeader {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0 0 1.5rem 0;
+  padding-left: 8px;
+  border-left: 2px solid;
+}
+
+.headerAmber {
+  color: #C9A84C;
+  border-color: #C9A84C;
+}
+
+.headerBlue {
+  color: #3B82F6;
+  border-color: #3B82F6;
+}
+
+.categoryTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.skillTagWrap {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.skillTagWrap:hover {
+  transform: scale(1.05);
+}
+
+/* Hover glow categories */
+.tagHoverAmber:hover :global(.tag-pill) {
+  border-color: #C9A84C !important;
+}
+
+.tagHoverBlue:hover :global(.tag-pill) {
+  border-color: #3B82F6 !important;
+}
+
+.techStar {
+  color: #C9A84C; /* Gold star for project tags */
+  font-size: 10px;
+}
+
+/* SECTION 7 — PATENTS SPOTLIGHT STRIP */
+.patentsSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.patentsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+}
+
+.patentCard {
+  background-color: #0E121A;
+  border: 1px solid #C9A84C; /* Gold 1px border */
+  border-radius: 6px;
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(201, 168, 76, 0.03);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.patentCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(201, 168, 76, 0.08);
+}
+
+/* Stamp rotated -8deg */
+.patentStamp {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 10px;
+  font-weight: 900;
+  color: #C9A84C;
+  border: 1.5px solid #C9A84C;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  transform: rotate(-8deg);
+  letter-spacing: 0.1em;
+  opacity: 0.85;
+}
+
+.patentCardHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.patentLockIcon {
+  color: #C9A84C; /* lock in gold */
+  flex-shrink: 0;
+}
+
+.patentNumber {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  color: #8E9CAE;
+}
+
+.patentTitle {
+  font-family: var(--font-playfair), serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #F0EDE6;
+  line-height: 1.4;
+  margin-bottom: 2rem;
+  max-width: 80%; /* avoid overlapping the stamp */
+}
+
+.patentCardBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 1.25rem;
+}
+
+.patentLabel {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 11px;
+  color: #8E9CAE;
+  text-transform: uppercase;
+}
+
+.patentYear {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 13px;
+  color: #C9A84C;
+}
+
+/* RESPONSIVE LAYOUT OVERRIDES */
+@media (max-width: 1024px) {
+  .heroSection {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding: 5rem 2rem 3rem 2rem;
+  }
+
+  .terminalBox {
+    max-width: 100%;
+  }
+
+  .statsSection {
+    padding: 2.5rem 2rem;
+  }
+
+  .statsContainer {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem 0;
+  }
+
+  .statItem:nth-child(3)::after {
+    display: none;
+  }
+
+  .pageBody {
+    padding: 4rem 2rem;
+    gap: 5rem;
+  }
+
+  .eduGridSecondary {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .skillsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .patentsGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .statsContainer {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 0;
+  }
+
+  .statItem:nth-child(2)::after, .statItem:nth-child(4)::after {
+    display: none;
+  }
+
+  .title {
+    font-size: 48px;
+  }
+
+  .eduCardFeatured {
+    padding: 1.75rem;
+  }
+
+  .eduCardSecondary {
+    padding: 1.5rem;
+  }
+
+  .achieveCard {
+    padding: 1.25rem 1.5rem;
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .statsContainer {
+    grid-template-columns: 1fr;
+    gap: 2rem 0;
+  }
+
+  .statItem::after {
+    display: none !important;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .patentCard {
+    padding: 1.75rem;
+  }
+
+  .patentTitle {
+    font-size: 18px;
+  }
+}

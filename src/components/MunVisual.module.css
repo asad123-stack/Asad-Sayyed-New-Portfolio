@@ -1,0 +1,192 @@
+/* src/components/MunVisual.module.css */
+
+.container {
+  width: 100%;
+  margin-top: 4rem;
+  margin-bottom: 4rem;
+}
+
+/* Manila folder tabs style */
+.tabContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border-bottom: 1.5px solid rgba(201, 168, 76, 0.2);
+  margin-bottom: 2.5rem;
+  position: relative;
+  z-index: 5;
+}
+
+.folderTab {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 10px 20px;
+  background-color: #111728;
+  color: #8E9CAE;
+  border: 1px solid rgba(201, 168, 76, 0.15);
+  border-bottom: none;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  margin-bottom: -1.5px;
+}
+
+.folderTab:hover {
+  color: #C9A84C;
+  background-color: #141C30;
+}
+
+.folderTabActive {
+  background-color: #1E2741;
+  color: #C9A84C;
+  transform: translateY(-3px);
+  border-top: 2px solid #C9A84C;
+  border-bottom: 1.5px solid #1E2741;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Dossier Grid Layout */
+.dossierGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.gridAnimating {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.dossierRecordCard {
+  background-color: #111728;
+  border: 1px solid rgba(201, 168, 76, 0.12);
+  border-radius: 6px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.dossierRecordCard:hover {
+  border-color: #C9A84C;
+  background-color: #141C30;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(201, 168, 76, 0.04);
+}
+
+.recordCardTop {
+  display: flex;
+  flex-direction: column;
+}
+
+.recordHeaderRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.roleBadge {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+  text-transform: uppercase;
+}
+
+.badgeEB {
+  background-color: rgba(59, 130, 246, 0.12);
+  color: #60A5FA;
+  border: 1px solid #2563EB;
+}
+
+.badgeDEL {
+  background-color: rgba(16, 185, 129, 0.12);
+  color: #34D399;
+  border: 1px solid #059669;
+}
+
+.badgeOC {
+  background-color: rgba(245, 158, 11, 0.12);
+  color: #FBBF24;
+  border: 1px solid #D97706;
+}
+
+.flagBadge {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.recordTitle {
+  font-family: var(--font-playfair), serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #F0EDE6;
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+}
+
+.recordDesc {
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 13.5px;
+  color: #AEBAC7;
+  line-height: 1.45;
+}
+
+.ratingStars {
+  color: #C9A84C;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 0.5rem;
+}
+
+.recordCardBottom {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.recordMeta {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 10px;
+  color: #8E9CAE;
+}
+
+.recordCommittee {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 9px;
+  color: #C9A84C;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Responsive Overrides */
+@media (max-width: 1024px) {
+  .dossierGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .dossierGrid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  
+  .dossierRecordCard {
+    padding: 1.5rem;
+  }
+}

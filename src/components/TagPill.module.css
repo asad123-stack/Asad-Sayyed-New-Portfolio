@@ -1,0 +1,29 @@
+/* src/components/TagPill.module.css */
+
+.pill {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 4px; /* precise and technical */
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 4px 10px;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.pillBlue:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  background-color: rgba(59, 130, 246, 0.08);
+}
+
+.pillAmber:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+  background-color: rgba(232, 168, 64, 0.08);
+}

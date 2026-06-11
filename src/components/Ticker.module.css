@@ -1,0 +1,77 @@
+/* src/components/Ticker.module.css */
+
+.tickerContainer {
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--text-dim);
+  border-bottom: 1px solid var(--text-dim);
+  padding: 18px 0;
+  display: flex;
+  position: relative;
+  z-index: 4;
+}
+
+.tickerTrack {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
+.tickerList {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.tickerItem {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 2rem;
+  white-space: nowrap;
+}
+
+.pulseDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background-color: var(--amber);
+  border-radius: 50%;
+  margin-right: 0.75rem;
+  box-shadow: 0 0 8px var(--amber);
+  animation: dotPulse 1.8s infinite ease-in-out;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes dotPulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+    box-shadow: 0 0 12px var(--amber);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .tickerTrack {
+    animation-duration: 90s; /* scroll very slowly if user prefers reduced motion, or stop it */
+  }
+}
